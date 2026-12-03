@@ -59,6 +59,7 @@ curl -X POST -H 'Content-Type: application/json' \
 | Region   | `us-central1`               |
 | Service  | `default`                   |
 | URL      | https://default-397629368348.us-central1.run.app |
+| Custom domain | https://mac-collision-probability.owl-stretching-time.com (**not mapped yet**: waiting on domain verification, see below) |
 
 To deploy from source (built with Google Cloud buildpacks, with automatic base
 image updates):
@@ -117,7 +118,30 @@ gcloud run services describe default --region us-central1 --format export > serv
 
 ## Legacy App Engine
 
-The App Engine app (`mac-collision-probability.appspot.com`) is disabled.
+The App Engine app (`mac-collision-probability.appspot.com`) has been shut
+down:
+
+- The app is disabled and its only version is stopped. An App Engine app
+  can't be deleted without deleting the whole project.
+- The App Engine domain mapping and its managed certificate are deleted. To
+  map the custom domain to Cloud Run, first verify ownership
+  (`gcloud domains verify owl-stretching-time.com`), then run:
+
+  ```bash
+  gcloud beta run domain-mappings create --service default \
+      --domain mac-collision-probability.owl-stretching-time.com --region us-central1
+  ```
+
+  The existing DNS A records (216.239.{32,34,36,38}.21) are the ones Cloud
+  Run expects.
+- The `gae-standard` Artifact Registry repo and the
+  `mac-collision-probability.appspot.com` and
+  `staging.mac-collision-probability.appspot.com` buckets are deleted.
+- The App Engine default service account
+  (`mac-collision-probability@appspot.gserviceaccount.com`) no longer has the
+  Editor role and is disabled.
+- The App Engine Admin API (`appengine.googleapis.com`) is disabled.
+
 `app.yaml`, `appengine_config.py` and the vendored `lib/` directory have been
 removed (they're still in git history). `dev_appserver.py` and
 `gcloud app deploy` are no longer used.
