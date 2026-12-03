@@ -1,3 +1,4 @@
 *~
 *.pyc
-/lib/
+__pycache__/
+.venv/
