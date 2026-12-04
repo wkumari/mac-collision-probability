@@ -25,3 +25,7 @@ Makefile
 # Not needed in the container
 service.yaml
 .venv/
+tests/
+.github/
+.pytest_cache/
+requirements-dev.txt

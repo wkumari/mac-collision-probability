@@ -76,10 +76,12 @@ document.addEventListener('DOMContentLoaded', function() {
     setupSync(stationsRange, stationsNum, stationsVal, updateResults);
 
     function calculateProbability(bits, stations) {
+        // Exact birthday-problem formula: p = 1 - (1 - 1/N)^(k(k-1)/2), N = 2^bits.
+        // Written with expm1/log1p so it stays accurate when p is tiny.
+        // Same formula as collision_probability() in main.py.
         const n = Math.pow(2, bits);
-        // Birthday paradox approximation: p ≈ 1 - e^(-k(k-1)/(2N))
-        const exponent = -(stations * (stations - 1)) / (2 * n);
-        return 1 - Math.exp(exponent);
+        const pairs = (stations * (stations - 1)) / 2;
+        return -Math.expm1(pairs * Math.log1p(-1 / n));
     }
 
     function updateResults() {
