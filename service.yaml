@@ -4,10 +4,11 @@ metadata:
   annotations:
     run.googleapis.com/build-base-image: us-central1-docker.pkg.dev/serverless-runtimes/google-22/runtimes/python311
     run.googleapis.com/build-enable-automatic-updates: 'true'
-    run.googleapis.com/build-id: b0d46fa7-283a-4a2a-a6e0-4409fa5f964b
+    run.googleapis.com/build-id: ddf6d593-5afd-4565-a0de-08d9b924fc8e
     run.googleapis.com/build-image-uri: us-central1-docker.pkg.dev/mac-collision-probability/cloud-run-source-deploy/default
-    run.googleapis.com/build-name: projects/397629368348/locations/us-central1/builds/b0d46fa7-283a-4a2a-a6e0-4409fa5f964b
-    run.googleapis.com/build-source-location: gs://run-sources-mac-collision-probability-us-central1/services/default/1796337824.811829-cbeb7062d9ef4bfa86ea05064f9cc3d3.zip#1796337824944976
+    run.googleapis.com/build-name: projects/397629368348/locations/us-central1/builds/ddf6d593-5afd-4565-a0de-08d9b924fc8e
+    run.googleapis.com/build-service-account: projects/mac-collision-probability/serviceAccounts/mac-collision-build@mac-collision-probability.iam.gserviceaccount.com
+    run.googleapis.com/build-source-location: gs://run-sources-mac-collision-probability-us-central1/services/default/1796343811.400664-c1d1848ffdcd44c2b5c5e09409d406fd.zip#1796343811622405
     run.googleapis.com/ingress: all
     run.googleapis.com/ingress-status: all
     run.googleapis.com/invoker-iam-disabled: 'true'
@@ -27,16 +28,16 @@ spec:
         autoscaling.knative.dev/minScale: '0'
         run.googleapis.com/base-images: '{"app":"us-central1-docker.pkg.dev/serverless-runtimes/google-22/runtimes/python311"}'
         run.googleapis.com/client-name: gcloud
-        run.googleapis.com/client-version: 594.0.1
+        run.googleapis.com/client-version: 591.0.0
         run.googleapis.com/cpu-throttling: 'true'
         run.googleapis.com/sessionAffinity: 'false'
       labels:
-        client.knative.dev/nonce: kyhsmyexje
+        client.knative.dev/nonce: ushmfcavel
         run.googleapis.com/startupProbeType: Default
     spec:
       containerConcurrency: 10
       containers:
-      - image: us-central1-docker.pkg.dev/mac-collision-probability/cloud-run-source-deploy/default@sha256:6621f8e7649e5c1cdfb3e61f7ef83c2e093d08ba6767e4d8137be1099096cf89
+      - image: us-central1-docker.pkg.dev/mac-collision-probability/cloud-run-source-deploy/default@sha256:0e3407e91c864a25f5efaca8e2f2174b0caaffde0a6e2452ab541b3eb1872cde
         name: app
         ports:
         - containerPort: 8080
